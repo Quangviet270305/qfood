@@ -18,7 +18,8 @@ RUN npm install
 COPY . .
 
 # Set executable permissions for entrypoint
-RUN chmod +x entrypoint.sh
+RUN apt-get update && apt-get install -y dos2unix
+RUN dos2unix entrypoint.sh && chmod +x entrypoint.sh
 
 # Expose application port
 EXPOSE 8000

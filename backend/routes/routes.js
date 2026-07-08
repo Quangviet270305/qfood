@@ -10,6 +10,7 @@ import {
 } from "../controllers/food.js";
 
 import { showAUser, createAccount } from "../controllers/user.js";
+import { generate2FA, enable2FA, verify2FA } from "../controllers/auth.js";
 
 import {
   addItems,
@@ -63,6 +64,11 @@ router.get("/users/:email", showAUser);
 
 // create account
 router.post("/users/", createAccount);
+
+// 2FA Routes
+router.post("/auth/2fa/generate", generate2FA);
+router.post("/auth/2fa/enable", enable2FA);
+router.post("/auth/2fa/verify", verify2FA);
 
 ////////////////////////// CART ////////////////////////////////
 // add to cart

@@ -67,7 +67,9 @@ CREATE TABLE user(
     user_phone VARCHAR(255),
     user_password VARCHAR(255),
     user_birth VARCHAR(255),
-    user_gender VARCHAR(255)
+    user_gender VARCHAR(255),
+    user_2fa_secret VARCHAR(255),
+    user_2fa_enabled INT DEFAULT 0
 ) ENGINE=INNODB;
 
 
